@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+
+  <name>example_waypoint_flier_native</name>
+  <version>2.0.0</version>
+  <description>Example Waypoint Flier Native</description>
+
+  <maintainer email="tomas.baca@fel.cvut.cz">klaxalk</maintainer>
+
+  <license>BSD 3-Clause</license>
+
+  <author email="hertdani@fel.cvut.cz">Daniel Hert</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_ros</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_components</depend>
+  <depend>nav_msgs</depend>
+  <depend>mrs_msgs</depend>
+
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+
+  <test_depend>ament_cmake_ros</test_depend>
+  <test_depend>launch_testing</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <test_depend>rclpy</test_depend>
+
+  <!-- Linters -->
+  <test_depend>ament_cmake_clang_format</test_depend>
+  <test_depend>ament_cmake_xmllint</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+
+</package>

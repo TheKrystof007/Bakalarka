@@ -1,0 +1,2 @@
+mrs_uav_autostart:
+  takeoff_countdown: 1.0 # [s]
