@@ -5,3 +5,16 @@ __pycache__/
 *.pyc
 .vscode/
 *.swp
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.synctex.gz
