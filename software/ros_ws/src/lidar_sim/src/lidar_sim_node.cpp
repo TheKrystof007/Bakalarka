@@ -54,7 +54,7 @@ private:
     geometry_msgs::msg::Point p;
     p.x = 5.0;
     p.y = 8.0;
-    p.z = 2.0;
+    p.z = 5.0;
     marker.points.push_back(p);
 
     publisher_->publish(marker);
