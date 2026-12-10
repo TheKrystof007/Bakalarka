@@ -12,15 +12,13 @@ class LidarSimNode : public rclcpp::Node
 public:
   LidarSimNode() : Node("lidar_sim_node")
   {
-    // Vytvoření publisheru na topic /uav1/lidar_sim/marker
     publisher_ = this->create_publisher<visualization_msgs::msg::Marker>(
       "/uav1/lidar_sim/marker", 10);
 
-    // Časovač spouštějící publikování každých 100 ms (10 Hz)
     timer_ = this->create_wall_timer(
       100ms, std::bind(&LidarSimNode::timer_callback, this));
 
-    RCLCPP_INFO(this->get_logger(), "Simulace LiDARu bezi. Publikuji bod na /uav1/lidar_sim/marker");
+    RCLCPP_INFO(this->get_logger(), "Simulace prekazky bezi v prostoru (uav1/fixed_origin).");
   }
 
 private:
@@ -28,32 +26,35 @@ private:
   {
     visualization_msgs::msg::Marker marker;
 
-    // 1. Hlavička: souřadnicový systém dronu (X = dopředu, Y = doleva, Z = nahoru)
-    // Pokud chceš bod pevně ukotvený v prostoru místnosti místo před dronem, použij "uav1/world_origin"
-    marker.header.frame_id = "uav1/fcu";
+    // 1. ZMĚNA: Pevný souřadnicový systém světa místo těla dronu
+    marker.header.frame_id = "uav1/fixed_origin";
     marker.header.stamp = this->get_clock()->now();
 
-    // 2. Identifikace a typ markeru (POINTS = mračno bodů)
+    // 2. Identifikace a typ markeru
     marker.ns = "vl53l9cx_sim";
     marker.id = 0;
     marker.type = visualization_msgs::msg::Marker::POINTS;
     marker.action = visualization_msgs::msg::Marker::ADD;
 
-    // 3. Velikost bodu v metrech (0.15 m = 15 cm, aby byl v RViz dobře vidět)
-    marker.scale.x = 0.15;
-    marker.scale.y = 0.15;
+    // 3. Životnost markeru (0.2 s)
+    marker.lifetime = rclcpp::Duration::from_seconds(0.2);
 
-    // 4. Barva bodu (červená, neprůhledná)
+    // 4. Velikost bodu v metrech (20 cm)
+    marker.scale.x = 0.2;
+    marker.scale.y = 0.2;
+
+    // 5. Barva (červená, neprůhledná)
     marker.color.r = 1.0f;
     marker.color.g = 0.0f;
     marker.color.b = 0.0f;
     marker.color.a = 1.0f;
 
-    // 5. Souřadnice jednoho bodu v prostoru (2 metry před dronem)
+    // 6. ZMĚNA: Souřadnice pevné překážky ve světě (uav1/fixed_origin)
+    // Dron je na [5.0, 5.0, 2.0], překážku dáme např. na [5.0, 8.0, 2.0] (3 metry od něj)
     geometry_msgs::msg::Point p;
-    p.x = 2.0;
-    p.y = 0.0;
-    p.z = 0.0;
+    p.x = 5.0;
+    p.y = 8.0;
+    p.z = 2.0;
     marker.points.push_back(p);
 
     publisher_->publish(marker);
