@@ -23,7 +23,7 @@ zelena … https://cz.mouser.com/en/ProductDetail/LITEON/LTST-C190KGKT?qs=205qCy
 
 ## Poznámky
 - piny pro logiku a vykonnou část je dostatecne deleni (více by bylo zbytečné)
-- kabely na nucleo napajet a k PCB je pripojit konektorem JST-GH (koupit 10pin s druhou stranou volnou a dostatecne dlouhy kabel, aby se dal zkratit pa nozadovanou delku a zakroutit
+- kabely na nucleo napajet a k PCB je pripojit konektorem JST-GH (koupit 10pin s druhou stranou volnou a dostatecne dlouhy kabel, aby se dal zkratit pa nozadovanou delku a zakroutit)
 - je nutne pripajet odpor na spojeni kabelu s nucleem. Nutno vypočítat a dobře propojit (krátké nožičky a mechanicky odolné)
 - PG je 3,3V pokud buck dava vice jak 95% pozadovane hodnoty a 0V pokud tam je pod 90% 
 - u 4 pin transformatoru napeti si musim kontrolovat zda piny sedi s tim co obednavam. Muze se to menit. 
@@ -55,11 +55,10 @@ zelena … https://cz.mouser.com/en/ProductDetail/LITEON/LTST-C190KGKT?qs=205qCy
 - prijimani dat z topicu (coz je spoj mezi nodes) si nastavim primo v GUI
 - 
 
-
+!!!
 - zacatek kodu co mam upravovat je na radku 1354
 	- hledat: ired orientation + throttle
-- slozka pro spusteni: cd /opt/ros/jazzy/share/mrs_multirotor_simulator/tmux/mrs_one_drone
-- jak zpustit simulaci kddyz jsem ve spravne slozce: ./start.sh
+
 # Co jsme si rekli
 - 
 

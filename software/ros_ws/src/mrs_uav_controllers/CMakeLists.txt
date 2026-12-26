@@ -38,6 +38,7 @@ set(DEPENDENCIES
   pluginlib
   geometry_msgs
   sensor_msgs
+  visualization_msgs
   mrs_uav_managers
   Eigen3
   mrs_mpc_solvers
@@ -102,6 +103,7 @@ target_link_libraries(MrsUavControllers_Se3Controller
   pluginlib::pluginlib
   ${geometry_msgs_TARGETS}
   ${sensor_msgs_TARGETS}
+  ${visualization_msgs_TARGETS}
   mrs_uav_managers::mrs_uav_managers
   Eigen3::Eigen
   ${mrs_mpc_solvers_TARGETS}
