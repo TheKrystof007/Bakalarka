@@ -6,8 +6,8 @@
 Tento repozitář obsahuje veškerá hardwarová a softwarová data k bakalářské práci, která se zabývá integrací moderního 3D dToF (Direct Time-of-Flight) LiDAR senzoru **VL53L9CX** (až 54×42 zón, až 100 Hz, FoV 55°×42°, dosah < 5 cm až 8,8 m) na palubu bezpilotního letounu (UAV) za účelem detekce překážek a vyhýbání se jim v prostředí **ROS 2 (MRS UAV System)**.
 
 > **Rychlý přehled aktuálního stavu:**  
-> * **Hardware:** Kompletní návrh vlastního SMD plošného spoje v KiCad 8 (`lidar_pcb/`) včetně dokumentace a PDF náhledu; čeká finalizace před výrobou a osazením.  
-> * **Software / simulace:** Běžící MRS simulace v ROS 2 Jazzy s automatickým spouštěním `lidar_sim_node` (geometrická překážka stromu omezená na reálné FoV a přivrácenou stranu senzoru).  
+> * **Hardware:** Kompletní návrh vlastního SMD plošného spoje v KiCad 8 (`lidar_pcb/`) včetně dokumentace a PDF náhledu; před výrobou, osazením a otestováním.  
+> * **Software / simulace:** Běžící MRS simulace v ROS 2 Jazzy s automatickým spouštěním `lidar_sim_node` (geometrická překážka stromu).  
 > * **Antikolizní logika:** První funkční MVP v modulu `safety_filter.hpp` napojeném na `Se3Controller` (zastavení před překážkou); plná dynamika vyhnutí a přechod na `PointCloud2` jsou rozpracovány.
 
 ---
@@ -208,12 +208,12 @@ Pro pohodlnou práci jsou v `~/.bashrc` nastaveny zkratky (po úpravě `~/.bashr
 - [x] Výběr SMD komponent a přiřazení pouzder (Footprints + lokální knihovny SnapEDA)
 - [x] Návrh plošného spoje (`lidar_pcb.kicad_pcb`) – souvislá GND rovina, termální vias, decoupling, minimalizace „hot loops“
 - [x] Export rychlého náhledu zapojení do PDF (`lidar_pcb.pdf`)
-- [ ] Přidání kontrolních LED a finální kontrola pravidel (ERC / DRC)
+- [x] Přidání kontrolních LED a finální kontrola pravidel (ERC / DRC)
 - [ ] Výroba PCB a osazení prototypu součástkami v přetavovací peci
 - [ ] Hardwarové oživení a proměření napájecích větví (3,3 V a 1,2 V)
 
 **Fáze 2: Firmware a komunikace (STM32)**
-- [x] Výběr architektury a číselné ověření limitů STM32 (zdůvodnění, proč OctoMap běží až na palubním PC)
+- [x] Výběr architektury a číselné ověření limitů STM32
 - [x] Návrh event-driven přenosu (filtrování a odeslání dat pouze při detekci blízké překážky)
 - [ ] Integrace I3C driveru na řídicí jednotce (STM32)
 - [ ] Spolehlivé a rychlé vyčítání surových dat ze senzoru VL53L9CX
@@ -226,7 +226,7 @@ Pro pohodlnou práci jsou v `~/.bashrc` nastaveny zkratky (po úpravě `~/.bashr
 - [x] Konfigurace prostředí Ubuntu 24.04 + ROS 2 Jazzy + MRS UAV System (optimalizace pro UTM VM)
 - [x] Automatizace spouštění (`session.yml`, aliasy `sim`, `lcompile`, `lrun`)
 - [x] Základní C++ uzel `lidar_sim_node` s geometrickou překážkou stromu v rámci `uav1/fixed_origin`
-- [x] Omezení výstupu na zorné pole VL53L9CX (55°×42°), dosah (0,05–8,8 m) a odvrácenou stranu (*back-face culling*) přes TF2
+- [ ] Omezení výstupu na zorné pole VL53L9CX (55°×42°), dosah (0,05–8,8 m) a odvrácenou stranu (*back-face culling*) přes TF2
 - [ ] Přechod výstupu `lidar_sim_node` z `visualization_msgs/msg/Marker` na `sensor_msgs/msg/PointCloud2`
 - [ ] Vizuální ukládání naskenovaných bodů mimo FoV pomocí vysokého `Decay Time` v RViz2
 - [ ] Rozšíření scény o další překážky a testovací scénáře
