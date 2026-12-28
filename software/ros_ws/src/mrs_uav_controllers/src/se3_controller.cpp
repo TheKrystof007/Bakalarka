@@ -6,7 +6,7 @@
 
 /* TOTO JSEM PRIDAL*/
 #include <safety_filter.hpp>
-#include <visualization_msgs/msg/marker.hpp>
+#include <sensor_msgs/msg/point_cloud2.hpp>
 
 #include <pid.hpp>
 
@@ -120,7 +120,7 @@ private:
   mrs_lib::SubscriberHandler<sensor_msgs::msg::Imu> sh_imu_;
 
   /* TOTO JSEM PRIDAL*/
-  mrs_lib::SubscriberHandler<visualization_msgs::msg::Marker> sh_obstacle_marker_;
+  mrs_lib::SubscriberHandler<sensor_msgs::msg::PointCloud2> sh_obstacle_cloud_;
 
   // | ------------------------ uav state ----------------------- |
 
@@ -400,7 +400,7 @@ bool Se3Controller::initialize(const rclcpp::Node::SharedPtr &node, std::shared_
   sh_imu_ = mrs_lib::SubscriberHandler<sensor_msgs::msg::Imu>(shopts, "/" + common_handlers->uav_name + "/hw_api/imu");
 
   /* TOTO JSEM PRIDAL*/
-  sh_obstacle_marker_ = mrs_lib::SubscriberHandler<visualization_msgs::msg::Marker>(shopts, "/" + common_handlers->uav_name + "/lidar_sim/marker");
+  sh_obstacle_cloud_ = mrs_lib::SubscriberHandler<sensor_msgs::msg::PointCloud2>(shopts, "/" + common_handlers->uav_name + "/lidar_sim/points");
 
   // | ---------------- prepare stuff from params --------------- |
 
@@ -1328,9 +1328,9 @@ void Se3Controller::SE3Controller(const mrs_msgs::msg::UavState &uav_state, cons
   // | ----------- limiting the downwards acceleration ---------- |
   // the downwards force produced by the position and the acceleration feedback should not be larger than the gravity
 
-  if (sh_obstacle_marker_.hasMsg()) {
-    auto obs_msg = sh_obstacle_marker_.getMsg();
-    f = safety_filter::computeSafeForce(f, Op, Ov, obs_msg->points, total_mass);
+  if (sh_obstacle_cloud_.hasMsg()) {
+    auto obs_msg = sh_obstacle_cloud_.getMsg();
+    f = safety_filter::computeSafeForce(f, Op, Ov, *obs_msg, total_mass);
   }
   // if the downwards part of the force is close to counter-act the gravity acceleration
   if (f(2) < 0) {

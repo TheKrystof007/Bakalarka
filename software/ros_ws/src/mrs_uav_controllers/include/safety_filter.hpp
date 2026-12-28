@@ -2,9 +2,9 @@
 
 #include <algorithm>
 #include <cmath>
-#include <vector>
 #include <Eigen/Dense>
-#include <geometry_msgs/msg/point.hpp>
+#include <sensor_msgs/msg/point_cloud2.hpp>
+#include <sensor_msgs/point_cloud2_iterator.hpp>
 
 namespace safety_filter
 {
@@ -13,13 +13,13 @@ inline Eigen::Vector3d computeSafeForce(
     const Eigen::Vector3d &f_desired,                   // původní síla z kontroléru [N]
     const Eigen::Vector3d &uav_pos,                     // aktuální poloha dronu (Op) [m]
     const Eigen::Vector3d &uav_vel,                     // aktuální rychlost dronu (Ov) [m/s]
-    const std::vector<geometry_msgs::msg::Point> &pts,  // body překážek z markeru (uav1/fixed_origin)
+    const sensor_msgs::msg::PointCloud2 &cloud,         // body překážek z PointCloud2 (uav1/fixed_origin)
     const double total_mass,                            // celková hmotnost dronu [kg]
     const double stop_distance = 1.5,                   // minimální bezpečná vzdálenost [m]
     const double max_decel     = 2.0,                   // maximální brzdné zpomalení [m/s^2]
     const double brake_gain    = 3.5)                   // síla brzdění (tlumení rychlosti)
 {
-  if (pts.empty()) {
+  if (cloud.width * cloud.height == 0 || cloud.data.empty()) {
     return f_desired;
   }
 
@@ -28,8 +28,16 @@ inline Eigen::Vector3d computeSafeForce(
   Eigen::Vector3d closest_dir = Eigen::Vector3d::Zero();
   bool threat_found = false;
 
-  for (const auto &p : pts) {
-    const Eigen::Vector3d pt(p.x, p.y, p.z);
+  sensor_msgs::PointCloud2ConstIterator<float> iter_x(cloud, "x");
+  sensor_msgs::PointCloud2ConstIterator<float> iter_y(cloud, "y");
+  sensor_msgs::PointCloud2ConstIterator<float> iter_z(cloud, "z");
+
+  for (; iter_x != iter_x.end(); ++iter_x, ++iter_y, ++iter_z) {
+    if (!std::isfinite(*iter_x) || !std::isfinite(*iter_y) || !std::isfinite(*iter_z)) {
+      continue;
+    }
+
+    const Eigen::Vector3d pt(*iter_x, *iter_y, *iter_z);
     const Eigen::Vector3d diff = pt - uav_pos;
     const double dist = diff.norm();
 
