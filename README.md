@@ -52,6 +52,7 @@ Bakalarka/
 │           └── mrs_core_examples/
 ├── datasheets/                         # Datasheety součástek (VL53L9CX aj.)
 ├── dokumentace/                        # Poznámky (notes.md) a přehled příkazů (linux_cheat_s.md)
+│   └── lidar_pcb.kicad_pcb             # Submodul repozitáře pro bakalářskou práci
 ├── mechanics/                          # (Plánováno) 3D modely (STL/STEP) pro uchycení na rám dronu
 ├── run_sim.sh                          # Pomocný skript v kořeni projektu
 ├── .gitignore                          # Ignorované soubory pro Git (zálohy KiCadu, build artefakty aj.)
@@ -250,3 +251,4 @@ Pro pohodlnou práci jsou v `~/.bashrc` nastaveny zkratky (po úpravě `~/.bashr
 * **RViz2 Marker display types (ROS 2 Jazzy):** [docs.ros.org — Marker Display types](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html)
 * **Definice zpráv OctoMap (`octomap_msgs`, ROS 2 Jazzy):** [docs.ros.org — octomap_msgs](https://docs.ros.org/en/jazzy/p/octomap_msgs/)
 * **Definice senzorových zpráv (`sensor_msgs`, vč. `PointCloud2`):** [doc.edgefirst.ai — sensor_msgs](https://doc.edgefirst.ai/latest/perception/api/sensor_msgs/)
+* **Odkaz na repo bakalařske prace:** [https://github.com/TheKrystof007/Bakalarka_text](https://github.com/TheKrystof007/Bakalarka_text)
