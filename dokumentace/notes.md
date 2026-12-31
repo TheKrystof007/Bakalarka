@@ -76,3 +76,17 @@ zelena … https://cz.mouser.com/en/ProductDetail/LITEON/LTST-C190KGKT?qs=205qCy
 - udelat si tmux cheat sheat s napovedama pro ovladani
 	- idealne k tomu prihodit i druchy linux cheat sheat
 - podivat se jestli notebook doma funguje a kdyztak ho rozchodit
+
+
+# k psani prace
+
+- pozor na citae a kvalitni clanky o ktere se opiram
+- nejprve si sepsat o cem budu psat v bodech
+- psat po castech, popsat blok informaci v celku a potom je spojit
+- stejne dlouhe casti: Title, Abstract, Introsuction, Rest of the paper)
+- odpovedet na otezky v README_thesis_tutorial.md pro introduction
+
+
+# co bude v bakalarce
+
+- pridat porovnani pristupu a duvod moji volby CBF, ...
